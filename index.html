@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semiconductor Materials Chemistry Lab</title>
+<meta name="description" content="Semiconductor Materials Chemistry Lab at Kunsan National University: metal-organic resists for EUV and electron-beam lithography, molecular precursors for ALD and CVD, and plasma and surface chemistry of framework materials.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f4cd3c'/%3E%3Cpath d='M7 7h3.4v18H7zm6.4 0h2.4v18h-2.4zm5.4 0h1.6v18h-1.6zm4.4 0h1v18h-1z' fill='%2316150f'/%3E%3C/svg%3E">
+<script>try{var q=new URLSearchParams(location.search).get("lang"),l=q||localStorage.getItem("lang");if(l==="ko"){document.documentElement.dataset.lang="ko";document.documentElement.lang="ko"}}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday academic: calm, exact, welcoming to students and collaborators
+   IDEA a lithography test die seen under cleanroom yellow light
+   PICTURE full-width strip of test structures: gratings, contact holes, Siemens star, dose array, isolated lines
+   COLOUR white ground, near-black ink, yellow-room #f4cd3c fields, oxide blue #2438b8 for links
+   TYPE Archivo semi-expanded for display, IBM Plex Sans for text
+   LAYOUT laptop: title and intro over the full-width strip; phone: title, intro, strip, buttons */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#11110d);
+--ink:light-dark(#16150f,#f1eee2);
+--mute:light-dark(#5a574b,#aba796);
+--rule:light-dark(#e6e2d3,#2d2b21);
+--y:light-dark(#f4cd3c,#1d1b11);
+--yink:light-dark(#16150f,#f4cd3c);
+--ytint:light-dark(#fcf3cc,#1a1910);
+--yfill:light-dark(#f4cd3c,#d8b42e);
+--si:light-dark(#7d8597,#5b627a);
+--pic:light-dark(#f7f6f1,#191913);
+--link:light-dark(#2438b8,#a3b3ff);
+--fillbg:light-dark(#ffe98f,#4b400f);
+--glow:light-dark(rgba(255,255,255,.95),rgba(244,205,60,.85));
+--disp:'Archivo','IBM Plex Sans KR',system-ui,sans-serif;
+--text:'IBM Plex Sans','IBM Plex Sans KR',system-ui,-apple-system,'Segoe UI','Apple SD Gothic Neo','Malgun Gothic',sans-serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--text);overflow-x:clip}
+img{max-width:100%}
+a{color:var(--link);text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--link);outline-offset:2px;border-radius:4px}
+h1,h2,h3{font-family:var(--disp);letter-spacing:-.015em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,44px);font-weight:700;font-stretch:110%;line-height:1.05}
+h3{font-size:21px;font-weight:650;font-stretch:104%;line-height:1.2}
+p{margin:0 0 1em}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.band+.band{border-top:1px solid var(--rule)}
+.wrap{max-width:1240px;margin:0 auto}
+.fill{background:var(--fillbg);border-radius:3px;padding:0 .3em;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 28%,transparent)}
+
+.nav{position:sticky;top:0;z-index:5;background:var(--y);border-bottom:1px solid color-mix(in srgb,var(--yink) 18%,transparent);padding-inline:max(5vw,16px)}
+.navin{display:flex;align-items:center;flex-wrap:wrap;gap:0 24px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:700 18px/1.15 var(--disp);font-stretch:110%;padding:10px 0}
+.brand small{display:block;font:500 13px/1.2 var(--text);opacity:.75}
+.brand svg{flex:none;color:var(--yink)}
+.links{order:2;display:flex;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.lang{order:3;flex:none;min-height:44px;padding:0 14px;margin-left:8px;border:1.5px solid var(--yink);border-radius:6px;background:transparent;color:var(--ink);font:600 14.5px var(--text);cursor:pointer}
+.lang:hover{background:color-mix(in srgb,var(--yink) 10%,transparent)}
+.lang:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+:root:not([data-lang=ko]) [lang=ko]{display:none!important}
+:root[data-lang=ko] body [lang=en]{display:none!important}
+:root[data-lang=ko] body{word-break:keep-all}
+.links a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:6px;color:var(--ink);text-decoration:none;font-weight:500;font-size:15.5px}
+.links a:hover{background:color-mix(in srgb,var(--yink) 10%,transparent)}
+
+.hero{background:var(--y);color:var(--ink)}
+.hgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"t l" "f f";gap:20px 48px;align-items:start}
+.hero h1{grid-area:t;font-size:clamp(34px,6vw,76px);font-weight:760;font-stretch:112%;line-height:1.02;letter-spacing:-.025em}
+.lede{grid-area:l;font-size:18px;line-height:1.55;max-width:46ch}
+.lede p{margin:0}
+.lede .aff{margin-top:12px;font-size:15px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:6px;background:var(--yink);color:var(--y);border:1.5px solid var(--yink);font-weight:600;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--yink)}
+.btn:hover{opacity:.88}
+.strip{grid-area:f;position:relative;min-height:300px;margin-top:clamp(8px,2vw,24px)}
+.strip svg{position:absolute;inset:0;width:100%;height:100%}
+.strip text{font:500 13px var(--text);fill:var(--yink);paint-order:stroke;stroke:var(--y);stroke-width:4px}
+.strip .k{fill:var(--yink)}
+.strip .fr{fill:none;stroke:var(--yink);stroke-width:1.5}
+.strip .cr{fill:none;stroke:var(--yink);stroke-width:1.5}
+
+.shead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px 48px;align-items:end;margin-bottom:clamp(24px,3vw,40px)}
+.shead p{margin:0;max-width:62ch;color:var(--mute);font-size:17px}
+.themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 56px}
+.theme{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:0 24px;align-items:start}
+.pic{aspect-ratio:8/5;background:var(--pic);border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.pic svg{display:block;width:100%;height:100%}
+.pic .k{fill:var(--ink)}
+.pic .si{fill:var(--si)}
+.pic .yf{fill:var(--yfill)}
+.pic .ks{stroke:var(--ink);stroke-width:2}
+.pic .nf{fill:none}
+.pic .thin{stroke-width:1.4;opacity:.65}
+.pic .dash{stroke-dasharray:3 4}
+.g0{stop-color:var(--link);stop-opacity:.5}
+.g1{stop-color:var(--link);stop-opacity:0}
+.theme h3{margin-bottom:10px}
+.rel{font-size:14.5px;color:var(--mute)}
+.methods{margin-top:clamp(36px,4vw,56px);padding-top:24px;border-top:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px 48px}
+.methods ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.methods li{padding:9px 0;border-bottom:1px solid var(--rule)}
+.methods .note{grid-column:2;font-size:14.5px;color:var(--mute);margin:10px 0 0}
+
+.pi{display:grid;grid-template-columns:minmax(0,220px) minmax(0,6fr) minmax(0,5fr);gap:24px 44px;align-items:start}
+.photo{aspect-ratio:4/5;width:100%;background:var(--y);border-radius:8px;display:grid;place-items:center;color:var(--yink);font:800 64px/1 var(--disp);font-stretch:115%;letter-spacing:-.03em;object-fit:cover}
+.pi h3{font-size:26px}
+.alt{font-family:var(--text);font-weight:400;font-size:18px;color:var(--mute);margin-left:.4em}
+.role{margin:6px 0 16px;color:var(--mute)}
+.plinks{display:flex;flex-wrap:wrap;gap:6px 20px;font-weight:500}
+.cv h4{font:600 15px var(--text);margin:0 0 6px;color:var(--mute)}
+.cv ul{list-style:none;margin:0 0 22px;padding:0}
+.cv li{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:12px;padding:8px 0;border-top:1px solid var(--rule);font-size:15.5px}
+.cv li b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.team{margin:32px 0 0;padding-top:16px;border-top:1px solid var(--rule);color:var(--mute)}
+
+.two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px 56px}
+.lh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;margin-bottom:18px}
+.lh .plinks{font-size:15px}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--rule)}
+.list .d{font:650 18px/1.45 var(--disp);font-stretch:105%;white-space:nowrap}
+.news .list li{grid-template-columns:5.6em minmax(0,1fr)}
+.pt{display:block;font-weight:600;margin:2px 0}
+.list a{overflow-wrap:anywhere}
+.list sup{font-size:.7em;line-height:0}
+.fn{font-size:14px;color:var(--mute);margin:10px 0 0}
+.sub{margin:36px 0 12px}
+.pat li{font-size:15px}
+.news{align-self:start}
+@media(min-width:861px){.news{position:sticky;top:88px}}
+
+.join{background:var(--ytint)}
+.jhead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px 48px;align-items:end;margin-bottom:32px}
+.jhead p{font-size:18px;margin:0;max-width:60ch}
+.jcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px}
+.jcols h3{font-size:19px;margin-bottom:10px}
+.jcols ul,.jcols ol{margin:0 0 12px;padding-left:1.2em}
+.jcols li{margin-bottom:8px}
+.jcols p{font-size:15px;color:var(--mute);margin:0}
+.jcols p.how{font-size:16.5px;color:var(--ink);margin-bottom:12px}
+.jcta{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.join .btn{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+.cgrid{display:grid;grid-template-columns:minmax(0,5fr) repeat(2,minmax(0,3.5fr));gap:24px 40px;margin-top:24px}
+.cgrid h3{font:600 15px var(--text);color:var(--mute);margin-bottom:6px}
+address{font-style:normal}
+footer{padding:22px max(5vw,16px);border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
+
+@media(max-width:960px){.pi{grid-template-columns:minmax(0,200px) minmax(0,1fr)}.cv{grid-column:1/-1}}
+@media(max-width:900px){.themes{grid-template-columns:minmax(0,1fr);gap:32px}.theme{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:0 28px}.jcols{grid-template-columns:repeat(2,minmax(0,1fr))}.jcols>:last-child{grid-column:1/-1}}
+@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "l" "f";gap:16px}.strip{min-height:240px}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.lang{order:2;margin-left:auto}.links{order:3;margin-left:-12px;width:calc(100% + 12px)}}
+@media(max-width:760px){.shead,.methods,.jhead,.cgrid{grid-template-columns:minmax(0,1fr)}.methods .note{grid-column:1}}
+@media(max-width:600px){.nav{position:static}html{scroll-padding-top:12px}.theme{grid-template-columns:minmax(0,1fr)}.theme .pic{margin-bottom:16px}.jcols{grid-template-columns:minmax(0,1fr)}.jcols>:last-child{grid-column:auto}.methods ul{grid-template-columns:minmax(0,1fr)}.pi{grid-template-columns:minmax(0,1fr)}.photo{max-width:200px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap navin">
+    <a class="brand" href="#top" aria-label="Semiconductor Materials Chemistry Lab, home">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 7h3v16H7zm5.5 0h2v16h-2zm4.5 0h1.4v16H17zm3.6 0h.9v16h-.9z" fill="currentColor"/></svg>
+      <span>SMC Lab<small><span lang="en">Kunsan National University</span><span lang="ko">국립군산대학교</span></small></span>
+    </a>
+    <nav class="links" aria-label="Sections">
+      <a href="#research"><span lang="en">Research</span><span lang="ko">연구</span></a>
+      <a href="#people"><span lang="en">People</span><span lang="ko">구성원</span></a>
+      <a href="#publications"><span lang="en">Publications</span><span lang="ko">논문</span></a>
+      <a href="#news"><span lang="en">News</span><span lang="ko">소식</span></a>
+      <a href="#join"><span lang="en">Join us</span><span lang="ko">구성원 모집</span></a>
+      <a href="#contact"><span lang="en">Contact</span><span lang="ko">연락처</span></a>
+    </nav>
+    <button class="lang" id="langBtn" type="button" aria-label="한국어로 보기">한국어</button>
+  </div>
+</header>
+
+
+<section class="hero band" id="top">
+  <div class="wrap hgrid">
+    <h1><span lang="en">Semiconductor Materials Chemistry Lab</span><span lang="ko">반도체 소재 화학 연구실</span></h1>
+    <div class="lede">
+      <p lang="en">We study the chemistry of thin films for semiconductor patterning, mainly metal-organic resists for EUV and electron-beam lithography and the precursors used to deposit them by ALD and CVD.</p>
+      <p lang="ko">반도체 패터닝용 박막의 화학을 연구합니다. 주요 대상은 EUV·전자빔 리소그래피용 금속-유기 레지스트와, 이를 ALD·CVD로 증착하기 위한 전구체입니다.</p>
+      <p class="aff" lang="en">Materials Chemistry, School of Advanced Science and Technology, Kunsan National University, Gunsan, Republic of Korea</p>
+      <p class="aff" lang="ko">국립군산대학교 첨단과학기술학부 소재화학전공</p>
+    </div>
+    <div class="strip">
+      <svg id="die" role="img" aria-label="Drawing of lithography test structures: line and space gratings, contact-hole arrays, a Siemens star, a dose array and isolated lines"></svg>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="research">
+  <div class="wrap">
+    <div class="shead">
+      <h2><span lang="en">Research</span><span lang="ko">연구</span></h2>
+
+
+    </div>
+    <div class="themes">
+      <article class="theme">
+        <div class="pic"><svg id="r1" viewBox="0 0 240 150" role="img" aria-label="EUV light passing through a mask onto a thin resist film on a silicon substrate"></svg></div>
+        <div class="txt">
+          <h3><span lang="en">Metal-organic resists for EUV and electron-beam lithography</span><span lang="ko">EUV·전자빔 리소그래피용 금속-유기 레지스트</span></h3>
+          <p lang="ko">ALD와 CVD를 조합해 비정질 제올라이트 이미다졸레이트 골격체(a-ZIF) 박막을 전 과정 기상으로 증착하고, 이를 레지스트로 연구합니다. 할로겐화 a-ZIF 박막에서는 EUV와 전자빔 중 어느 쪽으로 노광하느냐에 따라 패턴의 톤이 달라집니다. EUV로 90 nm 라인/스페이스 양성 톤 패턴을, 전자빔으로 80 nm 컨택홀을 얻었습니다. NEXAFS 결과는 전자빔 노광에서는 이미다졸 고리가 깨지고, EUV 노광에서는 고리가 유지된 채 C–I 결합이 끊어지는 것과 부합합니다.</p>
+          <p lang="en">We deposit amorphous zeolitic imidazolate framework (a-ZIF) films entirely from the vapor phase by combining ALD and CVD, and study them as resists. In halogenated a-ZIF films, the pattern tone depends on whether the film is exposed to EUV light or to an electron beam. We obtained positive-tone patterns of 90 nm lines and spaces by EUV and 80 nm contact holes by electron-beam lithography. NEXAFS spectra are consistent with imidazole ring cleavage under electron-beam exposure and C–I bond scission with the ring retained under EUV.</p>
+          <p class="rel"><span lang="en">Related:</span><span lang="ko">관련 논문:</span> <i>ACS Appl. Mater. Interfaces</i> 2026; <i>Mater. Today Chem.</i> 2025; <i>Small</i> 2025</p>
+        </div>
+      </article>
+      <article class="theme">
+        <div class="pic"><svg id="r2" viewBox="0 0 240 150" role="img" aria-label="An organometallic precursor molecule approaching a surface with adsorbed fragments"></svg></div>
+        <div class="txt">
+          <h3><span lang="en">Molecular precursors for vapor deposition</span><span lang="ko">기상 증착용 분자 전구체</span></h3>
+          <p lang="ko">ALD·CVD용 유기금속 전구체를 공기와 수분을 차단한 조건에서 합성하고, 휘발성, 열 안정성, 표면 반응을 평가합니다. 현재는 산화물 박막과 초전도 박막용 전구체를 주로 다룹니다.</p>
+          <p lang="en">We synthesize organometallic precursors for ALD and CVD under air-free conditions and evaluate their volatility, thermal stability and surface reactions. Current targets are precursors for oxide thin films and for superconducting thin films.</p>
+        </div>
+      </article>
+      <article class="theme">
+        <div class="pic"><svg id="r3" viewBox="0 0 240 150" role="img" aria-label="Plasma species reaching the top layer of a framework lattice"></svg></div>
+        <div class="txt">
+          <h3><span lang="en">Plasma treatment of framework materials</span><span lang="ko">골격체 소재의 플라즈마 처리</span></h3>
+          <p lang="ko">금속-유기 골격체(MOF)와 금속-유기 유리(MOG)를 플라즈마에 노출하고, 조성과 구조가 어떻게 변하는지 추적합니다.</p>
+          <p lang="en">We expose metal-organic frameworks and metal-organic glasses to plasma and follow the changes in composition and structure.</p>
+        </div>
+      </article>
+      <article class="theme">
+        <div class="pic"><svg id="r4" viewBox="0 0 240 150" role="img" aria-label="A film grows on one surface region while a molecular inhibitor layer blocks growth on the neighbouring region"></svg></div>
+        <div class="txt">
+          <h3><span lang="en">Molecular inhibitors for area-selective deposition</span><span lang="ko">위치선택적 증착용 분자 저해제</span></h3>
+          <p lang="ko">위치선택적 원자층증착에서는 분자층이 한 표면에서 박막 성장을 막고, 다른 표면에서만 성장이 일어납니다. 금속 표면에 결합하는 저해제 분자를 설계·합성하고, 이 분자층을 패터닝하는 방법을 연구합니다. 아직 초기 단계의 주제입니다.</p>
+          <p lang="en">In area-selective atomic layer deposition, a molecular layer blocks film growth on one surface while growth proceeds on another. We design and synthesize inhibitor molecules that bind to metal surfaces and study how these layers can be patterned. This topic is at an early stage.</p>
+        </div>
+      </article>
+    </div>
+    <div class="methods">
+      <h3><span lang="en">Techniques</span><span lang="ko">주요 실험 기법</span></h3>
+      <ul>
+        <li><span lang="en">Air-free synthesis of metal complexes and precursors</span><span lang="ko">금속 착물과 전구체의 무산소 합성</span></li>
+        <li><span lang="en">ALD, CVD and PECVD</span><span lang="ko">ALD, CVD, PECVD</span></li>
+        <li><span lang="en">Electron-beam lithography</span><span lang="ko">전자빔 리소그래피</span></li>
+        <li><span lang="en">EUV exposure and transmission-type EUV mask design</span><span lang="ko">EUV 노광과 투과형 EUV 마스크 설계</span></li>
+        <li><span lang="en">Reactive ion etching and pattern transfer</span><span lang="ko">반응성 이온 식각과 패턴 전사</span></li>
+        <li><span lang="en">SEM and AFM metrology</span><span lang="ko">SEM·AFM 계측</span></li>
+        <li><span lang="en">X-ray photoelectron and NEXAFS spectroscopy</span><span lang="ko">XPS·NEXAFS 분광</span></li>
+        <li><span lang="en">Thermal analysis (TGA-DSC)</span><span lang="ko">열분석 (TGA-DSC)</span></li>
+      </ul>
+      <p class="note"><span lang="en">EUV exposure and synchrotron measurements are carried out with partner facilities.</span><span lang="ko">EUV 노광과 방사광가속기 측정은 협력 기관의 시설을 이용합니다.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="people">
+  <div class="wrap">
+    <div class="shead"><h2><span lang="en">People</span><span lang="ko">구성원</span></h2></div>
+    <div class="pi">
+      <!-- PHOTO: save your photo as images/pi.jpg, then replace the div below with:
+           <img class="photo" src="images/pi.jpg" alt="Jinhwan Byeon"> -->
+      <div class="photo" aria-hidden="true">JB</div>
+      <div>
+        <h3><span lang="en">Jinhwan (Peter) Byeon, Ph.D.<span class="alt">변진환</span></span><span lang="ko">변진환<span class="alt">Jinhwan (Peter) Byeon</span></span></h3>
+        <p class="role"><span lang="en">Assistant Professor and Principal Investigator</span><span lang="ko">조교수, 연구책임자</span></p>
+        <p lang="ko">2026년 9월 국립군산대학교에 부임했습니다. GIST 박사과정에서 EUV 리소그래피용 금속 착물 포토레지스트를 연구했고, 벨기에 KU Leuven의 Rob Ameloot 교수 연구실에서 FWO 박사후연구원으로 EUV·전자빔 리소그래피용 건식 공정 레지스트를 연구했습니다. 현재는 기상 증착 금속-유기 레지스트, ALD·CVD용 전구체 합성, 위치선택적 원자층증착용 분자 저해제를 중심으로 반도체 패터닝용 박막 소재를 연구하고 있습니다.</p>
+        <p lang="en">Jinhwan Byeon joined Kunsan National University in September 2026. He studied metal-complex photoresists for EUV lithography during his Ph.D. at GIST, and dry-processable resists for EUV and electron-beam lithography as an FWO postdoctoral fellow in Prof. Rob Ameloot's group at KU Leuven. His current research covers vapor-deposited metal-organic resists, the synthesis of precursors for ALD and CVD, and molecular inhibitors for area-selective atomic layer deposition.</p>
+        <div class="plinks">
+          <span><span lang="en">Email:</span><span lang="ko">이메일:</span> <a href="mailto:jpeterbyeon@kunsan.ac.kr">jpeterbyeon@kunsan.ac.kr</a></span>
+          <a href="https://scholar.google.com/citations?user=VkJY_MaylPQC&amp;hl=en">Google Scholar</a>
+          <a href="https://orcid.org/0000-0002-9715-8861">ORCID</a>
+        </div>
+      </div>
+      <div class="cv">
+        <h4><span lang="en">Positions</span><span lang="ko">경력</span></h4>
+        <ul>
+          <li><b>2026–<span lang="en">now</span><span lang="ko">현재</span></b><span lang="en">Assistant Professor, Kunsan National University, Korea</span><span lang="ko">국립군산대학교 조교수</span></li>
+          <li><b>2024–2026</b><span lang="en">FWO Junior Postdoctoral Fellow, KU Leuven, Belgium (with Prof. Rob Ameloot)</span><span lang="ko">벨기에 KU Leuven, FWO 박사후연구원 (Rob Ameloot 교수 연구실)</span></li>
+          <li><b>2021–2024</b><span lang="en">Researcher, Nano Material Technology Development Program (Korea), EUV and BEUV dry photoresists</span><span lang="ko">나노소재기술개발사업 연구원 (EUV·BEUV 건식 포토레지스트)</span></li>
+        </ul>
+        <h4><span lang="en">Education</span><span lang="ko">학력</span></h4>
+        <ul>
+          <li><b>2023</b><span lang="en">Ph.D. in Chemistry, GIST</span><span lang="ko">GIST 화학 박사</span></li>
+          <li><b>2017</b><span lang="en">M.S. in Materials Science and Engineering, GIST</span><span lang="ko">GIST 신소재공학 석사</span></li>
+          <li><b>2015</b><span lang="en">B.S. (honors) in Physics, GIST; minors in Electrical Engineering and Computer Science, and Chemistry</span><span lang="ko">GIST 물리학 학사 (우등), 부전공: 전기전자컴퓨터공학, 화학</span></li>
+        </ul>
+        <h4><span lang="en">Selected awards</span><span lang="ko">주요 수상</span></h4>
+        <ul>
+          <li><b>2023</b><span lang="en">Excellent Research Award, Department of Chemistry, GIST</span><span lang="ko">GIST 화학과 우수연구상</span></li>
+          <li><b>2023</b><span lang="en">Excellent Paper Award (oral), Polymer Society of Korea Spring Meeting</span><span lang="ko">한국고분자학회 춘계학술대회 우수논문상 (구두 발표)</span></li>
+          <li><b>2022</b><span lang="en">Excellent Paper Award (poster), Korean Electrochemical Society Fall Meeting</span><span lang="ko">한국전기화학회 추계학술대회 우수논문상 (포스터)</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="team"><span lang="en">The lab is recruiting its first members. See <a href="#join">Join us</a>.</span><span lang="ko">첫 구성원을 모집하고 있습니다. <a href="#join">구성원 모집</a>을 참고하세요.</span></p>
+  </div>
+</section>
+
+<section class="band" id="publications">
+  <div class="wrap two">
+    <div>
+      <div class="lh">
+        <h2><span lang="en">Publications</span><span lang="ko">논문</span></h2>
+        <div class="plinks"><a href="https://scholar.google.com/citations?user=VkJY_MaylPQC&amp;hl=en"><span lang="en">Full list on Google Scholar</span><span lang="ko">Google Scholar 전체 목록</span></a></div>
+      </div>
+      <ol class="list">
+        <li>
+          <span class="d">2026</span>
+          <div><b>J. Byeon</b><sup>*+</sup>, N. Gys<sup>+</sup>, J. Smets, A. Azimi, L. Nulens, J. Fernandes, L. Boullart, D. Kim, K. M. Dorney, J. Gándara-Loe, J. Park, M. J. Jeong, S. Kim, S. Hong, T. Sobol, B. Wolanin, T. Hauffman, J. Van de Vondel, R. Ameloot<sup>*</sup>
+            <span class="pt">Irradiation-Source-Dependent Tone Conversion in Dry-Deposited Halogenated Amorphous Zeolitic Imidazolate Framework Resists for Electron-Beam and Extreme Ultraviolet Lithography</span>
+            <i>ACS Appl. Mater. Interfaces</i> 2026, 18 (41), 56532–56547. <a href="https://doi.org/10.1021/acsami.6c16414">doi:10.1021/acsami.6c16414</a></div>
+        </li>
+        <li>
+          <span class="d">2025</span>
+          <div>D. Kim<sup>+</sup>, <b>J. Byeon</b><sup>+</sup>, J. Ahn<sup>+</sup>, S. Kim, I.-U. Moon, H. Ryu, D. S. Oh, Y. H. Yoon, H.-G. Jee, C.-C. Hwang, S. Hong
+            <span class="pt">Etchant-Free Dry-Developable Extreme Ultraviolet Photoresist Materials Utilizing N-Heterocyclic Carbene–Metal Complexes</span>
+            <i>Small</i> 2025, 21 (8), e2407966.</div>
+        </li>
+        <li>
+          <span class="d"></span>
+          <div><b>J. Byeon</b><sup>+</sup>, D. Kim<sup>+</sup>, S. Kim<sup>+</sup>, J. Ahn, D. S. Oh, Y. H. Yoon, H.-G. Jee, Y. Kim, C.-C. Hwang, S. Hong
+            <span class="pt">Patterning of Metal Acetylacetonate Complex via Extreme-Ultraviolet Light-Induced Chemical Reaction and Straightforward Thermal Development Process</span>
+            <i>Mater. Today Chem.</i> 2025, 43, 102474.</div>
+        </li>
+        <li>
+          <span class="d"></span>
+          <div>Y. H. Cho, <b>J. Byeon</b>, G. Lee, T. P. Eom, X. Ji, S. J. Yoo
+            <span class="pt">Molecular Engineering of Redox Electrolytes for Size-Matched Interfacial Coupling with Microporous Carbon in Redox-Enhanced Electrochemical Capacitors</span>
+            <i>Chem. Eng. J.</i> 2025, 513, 162846.</div>
+        </li>
+        <li>
+          <span class="d">2024</span>
+          <div>J. Ko<sup>+</sup>, <b>J. Byeon</b><sup>+</sup>, D. Kim<sup>+</sup>, J. H. Kim, Y. H. Cho, J. Choi, S. Hong, S. J. Yoo
+            <span class="pt">Addressing Intrinsic Limitations of Aqueous Electric Double-Layer Capacitors with Designer Redox-Active Deep Eutectic Solvent Electrolytes</span>
+            <i>ACS Appl. Energy Mater.</i> 2024, 7 (3), 850–855.</div>
+        </li>
+        <li>
+          <span class="d"></span>
+          <div>D. Kim, S. Lee, C.-M. Oh, I.-W. Hwang, C. Yoon, H. Kim, <b>J. Byeon</b>, K. Lee, S. Hong
+            <span class="pt">Bifunctional Urea–Polyethyleneimine-Mediated Surface Engineering in SnO<sub>2</sub> Electron-Transport Layer for Efficient and Stable Organic Solar Cells</span>
+            <i>Sol. RRL</i> 2024, 8 (7), 2300987.</div>
+        </li>
+        <li>
+          <span class="d">2023</span>
+          <div><b>J. Byeon</b>, D. Kim, M. Kyeong, I. G. Bak, S. Hong
+            <span class="pt">Acetal-Functionalized Indacenodithiophene (IDT): Controlling the Position of a Lewis Acidic Dopant for Improved Thermoelectricity</span>
+            <i>Chem. Mater.</i> 2023, 35 (5), 2133–2145. Supplementary cover. <a href="https://doi.org/10.1021/acs.chemmater.2c03775">doi:10.1021/acs.chemmater.2c03775</a></div>
+        </li>
+        <li>
+          <span class="d"></span>
+          <div><b>J. Byeon</b><sup>+</sup>, J. Ko<sup>+</sup>, S. Lee, D. H. Kim, S. W. Kim, D. Kim, W. Oh, S. Hong, S. J. Yoo
+            <span class="pt">Solubility-Enhancing Hydrotrope Electrolyte with Tailor-Made Organic Redox-Active Species for Redox-Enhanced Electrochemical Capacitors</span>
+            <i>ACS Energy Lett.</i> 2023. <a href="https://doi.org/10.1021/acsenergylett.3c00254">doi:10.1021/acsenergylett.3c00254</a></div>
+        </li>
+        <li>
+          <span class="d">2020</span>
+          <div><b>J. Byeon</b><sup>+</sup>, J. H. Lee<sup>+</sup>, G. Kim<sup>+</sup>, H. Back, B. Park, J. Kim, K. Lee
+            <span class="pt">Solution-Processed and Transparent Graphene Oxide/TiO<sub>x</sub> Gas Barrier via an Interfacial Photocatalytic Reduction</span>
+            <i>Adv. Mater. Interfaces</i> 2020, 7 (8), 1901318. <a href="https://doi.org/10.1002/admi.201901318">doi:10.1002/admi.201901318</a></div>
+        </li>
+      </ol>
+      <p class="fn"><sup>+</sup> <span lang="en">Equal contribution.</span><span lang="ko">공동 제1저자.</span> <sup>*</sup> <span lang="en">Corresponding author.</span><span lang="ko">교신저자.</span></p>
+
+      <h3 class="sub"><span lang="en">Patents</span><span lang="ko">특허</span></h3>
+      <ul class="list pat">
+        <li><span class="d">2025</span><span>S. Hong, C.-C. Hwang, <b>J. Byeon</b>, D. Kim, J. Ahn. Photoresist composition for EUV, manufacturing method thereof, and method for forming photoresist. KR 10-2847080, registered.</span></li>
+        <li><span class="d">2025</span><span>S. Hong, C.-C. Hwang, <b>J. Byeon</b>, D. Kim, J. Ahn. Photoresist composition enabling dry development. WO/2025/014342 (PCT), published.</span></li>
+        <li><span class="d">2024</span><span>S. Hong, C.-C. Hwang, <b>J. Byeon</b>, D. Kim, J. Ahn. Photoresist composition for EUV, manufacturing method thereof, and method for forming photoresist. WO/2024/106832 (PCT), published.</span></li>
+        <li><span class="d">2023</span><span>S. Hong, C.-C. Hwang, <b>J. Byeon</b>, D. Kim, J. Ahn. Photoresist composition enabling dry development. KR 10-2023-0090005, pending.</span></li>
+        <li><span class="d">2023</span><span>S. J. Yoo, S. Hong, <b>J. Byeon</b>, J. Ko. Electrochemical active substance with ammonium bromide salt functional group, and electrochemically active water solution using hydrotrope supporting electrolyte. KR 10-2023-0027374, pending.</span></li>
+      </ul>
+    </div>
+    <div class="news" id="news">
+      <div class="lh"><h2><span lang="en">News</span><span lang="ko">소식</span></h2></div>
+      <ul class="list">
+        <li><span class="d"><span lang="en">Nov 2026</span><span lang="ko">2026.11</span></span><span lang="en">We are recruiting M.S. and Ph.D. students and undergraduate interns. See <a href="#join">Join us</a>.</span><span lang="ko">석사·박사과정 학생과 학부연구생을 모집합니다. <a href="#join">모집 안내</a>를 참고하세요.</span></li>
+        <li><span class="d"><span lang="en">Oct 2026</span><span lang="ko">2026.10</span></span><span lang="en">Our paper on irradiation-source-dependent tone conversion in halogenated a-ZIF resists is published in <i>ACS Applied Materials &amp; Interfaces</i>, with colleagues at KU Leuven, VUB and imec.</span><span lang="ko">할로겐화 a-ZIF 레지스트의 조사원 의존 톤 전환에 관한 논문이 KU Leuven, VUB, imec 연구진과 함께 <i>ACS Applied Materials &amp; Interfaces</i>에 게재되었습니다.</span></li>
+        <li><span class="d"><span lang="en">Sep 2026</span><span lang="ko">2026.09</span></span><span lang="en">The lab opens at Kunsan National University.</span><span lang="ko">국립군산대학교에 연구실을 열었습니다.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band join" id="join">
+  <div class="wrap">
+    <div class="jhead">
+      <h2><span lang="en">Join us</span><span lang="ko">구성원 모집</span></h2>
+      <p lang="ko">석사·박사과정 학생과 학부연구생을 모집합니다. 화학, 신소재공학, 물리학, 화학공학 전공자가 지원할 수 있으며, 외국인 학생도 지원할 수 있습니다.</p>
+      <p lang="en">We are recruiting M.S. and Ph.D. students and undergraduate interns. Applicants with a background in chemistry, materials science, physics or chemical engineering are welcome, including international students.</p>
+    </div>
+    <div class="jcols">
+      <div>
+        <h3><span lang="en">Open positions</span><span lang="ko">모집 분야</span></h3>
+        <ul>
+          <li><span lang="en">M.S. and Ph.D. students, including international applicants</span><span lang="ko">석사·박사과정 학생 (외국인 포함)</span></li>
+          <li><span lang="en">Undergraduate research interns</span><span lang="ko">학부연구생</span></li>
+          <li><span lang="en">Postdoctoral researchers (please inquire)</span><span lang="ko">박사후연구원 (문의 바랍니다)</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3><span lang="en">Research training</span><span lang="ko">연구실에서 하는 일</span></h3>
+        <ul>
+          <li><span lang="en">Synthesis of organometallic compounds on a Schlenk line</span><span lang="ko">슐렝크 라인을 이용한 유기금속 화합물 합성</span></li>
+          <li><span lang="en">Thin-film deposition by ALD and CVD</span><span lang="ko">ALD·CVD 박막 증착</span></li>
+          <li><span lang="en">Electron-beam lithography with SEM and AFM analysis</span><span lang="ko">전자빔 리소그래피와 SEM·AFM 분석</span></li>
+          <li><span lang="en">XPS and thermal analysis</span><span lang="ko">XPS와 열분석</span></li>
+
+        </ul>
+      </div>
+      <div>
+        <h3><span lang="en">How to apply</span><span lang="ko">지원 방법</span></h3>
+        <p class="how"><span lang="en">Send your CV, transcript and a short description of your research interests to Prof. Byeon by email. We will then arrange an online or in-person meeting.</span><span lang="ko">CV, 성적표, 관심 연구 분야를 간단히 적어 이메일로 보내 주세요. 이후 온라인 또는 대면 면담 일정을 잡습니다.</span></p>
+        <p><span lang="en">Please ask us about funding and scholarship options.</span><span lang="ko">인건비와 장학금 지원은 따로 문의해 주세요.</span></p>
+      </div>
+    </div>
+    <div class="jcta">
+      <a class="btn" href="mailto:jpeterbyeon@kunsan.ac.kr"><span lang="en">Email Prof. Byeon</span><span lang="ko">이메일 보내기</span></a>
+      <span>jpeterbyeon@kunsan.ac.kr</span>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="contact">
+  <div class="wrap">
+    <h2><span lang="en">Contact</span><span lang="ko">연락처</span></h2>
+    <div class="cgrid">
+      <div>
+        <h3><span lang="en">Address</span><span lang="ko">주소</span></h3>
+        <address lang="ko">반도체 소재 화학 연구실<br>자연과학동 1호관 1201호<br>국립군산대학교<br>전북특별자치도 군산시 대학로 558 (우 54150)</address>
+        <address lang="en">Semiconductor Materials Chemistry Lab<br>Natural Sciences Building 1, Room 1201<br>Kunsan National University<br>558 Daehak-ro, Gunsan-si<br>Jeonbuk State 54150, Republic of Korea</address>
+      </div>
+      <div>
+        <h3><span lang="en">Email and phone</span><span lang="ko">이메일·전화</span></h3>
+        <p><a href="mailto:jpeterbyeon@kunsan.ac.kr">jpeterbyeon@kunsan.ac.kr</a><br><span style="white-space:nowrap"><span lang="en">+82-63-469-4570</span><span lang="ko">063-469-4570</span></span></p>
+      </div>
+      <div>
+        <h3><span lang="en">Find us</span><span lang="ko">오시는 길</span></h3>
+        <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Kunsan+National+University"><span lang="en">Open Kunsan National University in Google Maps</span><span lang="ko">Google 지도에서 국립군산대학교 보기</span></a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 <span lang="en">Semiconductor Materials Chemistry Lab, Kunsan National University</span><span lang="ko">국립군산대학교 반도체 소재 화학 연구실</span></span>
+    <span><span lang="en">Last updated November 2026</span><span lang="ko">최종 업데이트 2026년 11월</span></span>
+  </div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const f=n=>n.toFixed(1);
+
+/* Hero test strip, drawn at real pixel size */
+const strip=$('die');
+const shape=(k,x,y,w,h)=>{
+  let o='';
+  if(k==='ls'){const gap=Math.max(8,w*.05),sw=(w-gap*3)/4;[9,13,19,27].forEach((d,i)=>{const lw=Math.max(1.3,sw/d),gx=x+i*(sw+gap);for(let xx=gx;xx+lw<=gx+sw+.01;xx+=lw*2)o+=`<rect class="k" x="${f(xx)}" y="${f(y)}" width="${lw.toFixed(2)}" height="${f(h)}"/>`;});}
+  if(k==='ch'){const gap=Math.max(8,w*.05),sw=(w-gap*2)/3;[9,13,18].forEach((d,i)=>{const r=Math.max(1.4,sw/d),p=r*3,gx=x+i*(sw+gap),nx=Math.floor(sw/p),ny=Math.floor(h/p),ox=gx+(sw-nx*p)/2+p/2,oy=y+(h-ny*p)/2+p/2;for(let a=0;a<nx;a++)for(let b=0;b<ny;b++)o+=`<circle class="k" cx="${f(ox+a*p)}" cy="${f(oy+b*p)}" r="${r.toFixed(2)}"/>`;});}
+  if(k==='st'){const cx=x+w/2,cy=y+h/2,R=Math.min(w,h)/2,n=36;for(let i=0;i<n;i+=2){const a0=i/n*2*Math.PI,a1=(i+1)/n*2*Math.PI;o+=`<path class="k" d="M${f(cx)} ${f(cy)}L${f(cx+R*Math.cos(a0))} ${f(cy+R*Math.sin(a0))}A${f(R)} ${f(R)} 0 0 1 ${f(cx+R*Math.cos(a1))} ${f(cy+R*Math.sin(a1))}Z"/>`;}}
+  if(k==='dose'){const cols=6,c=w/cols,rows=Math.max(3,Math.min(7,Math.floor(h/c))),s=c*.68,oy=y+(h-rows*c)/2,N=cols*rows;for(let b=0;b<rows;b++)for(let a=0;a<cols;a++){const i=b*cols+a;o+=`<rect class="k" x="${f(x+a*c+(c-s)/2)}" y="${f(oy+b*c+(c-s)/2)}" width="${f(s)}" height="${f(s)}" opacity="${(.1+.9*i/(N-1)).toFixed(2)}"/>`;}}
+  if(k==='iso'){const n=6,step=w/n;for(let i=0;i<n;i++){const lw=Math.max(1.2,step*.42*(1-i/(n+1)));o+=`<rect class="k" x="${f(x+i*step+(step-lw)/2)}" y="${f(y)}" width="${lw.toFixed(2)}" height="${f(h)}"/>`;}}
+  return o;
+};
+const groups=[
+  {k:'ls',w:3,n:'Line / space',s:'L/S',kn:'라인/스페이스',ks:'L/S'},
+  {k:'ch',w:2,n:'Contact holes',s:'Holes',kn:'컨택홀',ks:'홀'},
+  {k:'st',w:0,n:'Siemens star',s:'Star',kn:'지멘스 스타',ks:'스타'},
+  {k:'dose',w:1.7,n:'Dose array',s:'Dose',kn:'도즈 어레이',ks:'도즈'},
+  {k:'iso',w:1.3,n:'Isolated lines',s:'Lines',kn:'고립 라인',ks:'라인'}
+];
+const draw=()=>{
+  const W=strip.clientWidth,H=strip.clientHeight;
+  if(!W||!H)return;
+  const nar=W<520,P=nar?10:16,inset=nar?14:26,top=P+inset,lab=30,gh=H-top-lab-P-6;
+  const gs=groups.filter(g=>!(W<900&&g.k==='iso')&&!(W<640&&g.k==='ch'));
+  const G=nar?16:30,IW=W-2*(P+inset),stW=Math.min(gh,IW*.3),fw=IW-stW-G*(gs.length-1),sum=gs.reduce((a,g)=>a+g.w,0);
+  const cr=(cx,cy)=>`<path class="cr" d="M${f(cx-6)} ${f(cy)}h12M${f(cx)} ${f(cy-6)}v12"/>`;
+  const q=P+inset/2;
+  let o=`<rect class="fr" x="${P}" y="${P}" width="${W-2*P}" height="${H-2*P}" rx="2"/>`+cr(q,q)+cr(W-q,q)+cr(q,H-q)+cr(W-q,H-q);
+  let x=P+inset;
+  for(const g of gs){
+    const w=g.k==='st'?stW:fw*g.w/sum;
+    o+=shape(g.k,x,top,w,gh)+`<text x="${f(x)}" y="${f(top+gh+22)}">${document.documentElement.dataset.lang==='ko'?(nar?g.ks:g.kn):(nar?g.s:g.n)}</text>`;
+    x+=w+G;
+  }
+  strip.innerHTML=o;
+};
+const stripObs=new ResizeObserver(draw);
+stripObs.observe(strip);
+
+/* Research schematics */
+let r1=`<rect class="si" x="16" y="112" width="208" height="26" rx="2"/><rect class="yf" x="16" y="98" width="208" height="14"/>`;
+r1+=[[16,44],[80,40],[140,40],[200,24]].map(([x,w])=>`<rect class="k" x="${x}" y="34" width="${w}" height="7"/>`).join('');
+for(const c of [70,130,190]){let d=`M${c} 4`;for(let i=0;i<8;i++)d+=` q${i%2?-4:4} 5 0 10`;r1+=`<path class="ks nf" d="${d}"/><path class="k" d="M${c-5} 83L${c} 93L${c+5} 83Z"/><rect class="k" x="${c-10}" y="98" width="20" height="14" opacity=".85"/>`;}
+$('r1').innerHTML=r1;
+
+let r2='';
+for(let i=0;i<11;i++)r2+=`<circle class="si" cx="${f(22+i*19.6)}" cy="128" r="9"/>`;
+[41.6,100.4,159.2,198.4].forEach(x=>r2+=`<line class="ks" x1="${x}" y1="119" x2="${x}" y2="110"/><circle class="yf ks" cx="${x}" cy="104" r="6"/>`);
+{const cx=120,cy=44;for(let i=0;i<4;i++){const a=Math.PI/4+i*Math.PI/2,x=f(cx+30*Math.cos(a)),y=f(cy+30*Math.sin(a));r2+=`<line class="ks" x1="${cx}" y1="${cy}" x2="${x}" y2="${y}"/><circle class="yf ks" cx="${x}" cy="${y}" r="11"/>`;}
+r2+=`<circle class="k" cx="${cx}" cy="${cy}" r="13"/><path class="ks nf dash" d="M120 82V97"/><path class="k" d="M115 95L120 104L125 95Z"/>`;}
+$('r2').innerHTML=r2;
+
+let r3=`<defs><radialGradient id="pg" cx="50%" cy="0%" r="80%"><stop offset="0" class="g0"/><stop offset="1" class="g1"/></radialGradient></defs><rect width="240" height="72" fill="url(#pg)"/>`;
+{let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+for(let i=0;i<22;i++)r3+=`<circle class="k" cx="${f(12+rnd()*216)}" cy="${f(8+rnd()*40)}" r="${f(1.2+rnd()*1.3)}" opacity=".7"/>`;
+for(const x of [62,118,174])r3+=`<path class="ks nf" d="M${x} 50V64"/><path class="k" d="M${x-4} 62L${x} 70L${x+4} 62Z"/>`;
+const pts=[];[84,108,132].forEach((y,j)=>{for(let x=20+(j%2)*14;x<=226;x+=28)pts.push([x,y,j]);});
+pts.forEach(([x,y,j])=>pts.forEach(([x2,y2,j2])=>{if((j2===j&&x2-x===28)||(j2===j+1&&Math.abs(x2-x)===14))r3+=`<line class="ks thin" x1="${x}" y1="${y}" x2="${x2}" y2="${y2}"/>`;}));
+pts.forEach(([x,y,j])=>r3+=j===0?`<circle class="yf ks" cx="${x}" cy="${y}" r="5.5"/>`:`<circle class="k" cx="${x}" cy="${y}" r="4.5"/>`);}
+$('r3').innerHTML=r3;
+
+let r4=`<rect class="si" x="16" y="112" width="208" height="26" rx="2"/><rect class="k" x="124" y="112" width="100" height="9" opacity=".85"/><rect class="yf" x="16" y="92" width="108" height="20"/>`;
+for(let x=132;x<=218;x+=14.3)r4+=`<line class="ks" x1="${f(x)}" y1="112" x2="${f(x)}" y2="99"/><circle class="yf ks" cx="${f(x)}" cy="94" r="4.6"/>`;
+r4+=`<circle class="k" cx="70" cy="34" r="8"/><path class="ks nf dash" d="M70 48V76"/><path class="k" d="M65 74L70 84L75 74Z"/>`;
+r4+=`<circle class="k" cx="160" cy="34" r="8"/><path class="ks nf dash" d="M160 48C160 84 196 84 198 52"/><path class="k" d="M193 54L198 43L203 54Z"/>`;
+$('r4').innerHTML=r4;
+
+/* Language switch: English by default, choice remembered; ?lang=ko opens Korean */
+const root=document.documentElement,btn=$('langBtn');
+const setLang=l=>{
+  root.dataset.lang=l;root.lang=l;
+  btn.textContent=l==='ko'?'English':'한국어';
+  btn.setAttribute('aria-label',l==='ko'?'Switch to English':'한국어로 보기');
+  document.title=l==='ko'?'반도체 소재 화학 연구실':'Semiconductor Materials Chemistry Lab';
+  try{localStorage.setItem('lang',l)}catch(e){}
+  draw();
+};
+setLang(root.dataset.lang==='ko'?'ko':'en');
+btn.addEventListener('click',()=>setLang(root.dataset.lang==='ko'?'en':'ko'));
+}
+</script>
+</body>
+</html>
